@@ -130,7 +130,7 @@
       box-shadow: none;
       margin-bottom: 20px;
       width: 100%;
-      max-width: 560px;
+      max-width: 740px;
       transition: transform 0.2s ease;
     }
     
@@ -142,14 +142,41 @@
       }
     }
     
+    /* Side-by-side Purchase Options Grid (Subscription + Individual Dozens) */
+    .purchase-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 16px;
+      width: 100%;
+      max-width: 740px;
+      margin-bottom: 24px;
+      align-items: stretch;
+    }
+    
+    @media (max-width: 680px) {
+      .purchase-grid {
+        grid-template-columns: 1fr;
+        margin-bottom: 16px;
+      }
+    }
+    
+    .option-eyebrow {
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-dark);
+      margin-bottom: 6px;
+    }
+    
     /* Core configurator widget layout */
     .slider-container {
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin-bottom: 24px;
+      justify-content: space-between;
       width: 100%;
-      max-width: 560px;
       background: var(--card);
       padding: 28px 24px;
       border-radius: 20px;
@@ -157,10 +184,85 @@
       box-shadow: none;
     }
     
+    .individual-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      background: var(--card);
+      padding: 28px 24px;
+      border-radius: 20px;
+      border: 1.5px solid var(--card-border);
+      box-shadow: none;
+      text-align: center;
+    }
+    
+    .individual-body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+    
+    .individual-header {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+    
+    .individual-desc {
+      font-size: 0.94rem;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-bottom: 18px;
+    }
+    
+    .individual-note {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      background-color: #FFF9F3;
+      border: 1px dashed #FADCCB;
+      padding: 8px 12px;
+      border-radius: 10px;
+      margin-bottom: 24px;
+      font-family: var(--font-display);
+      width: 100%;
+    }
+    
+    .individual-checkout-btn {
+      display: inline-block;
+      color: white;
+      font-weight: 700;
+      font-family: var(--font-display);
+      padding: 16px 20px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 1.08rem;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+      text-align: center;
+      width: 100%;
+      background: var(--text-dark);
+      box-shadow: none;
+    }
+    
+    .individual-checkout-btn:hover {
+      transform: translateY(-1.5px);
+      background: #42281A;
+    }
+    
+    .individual-checkout-btn:active {
+      transform: translateY(0);
+    }
+    
     @media (max-width: 600px) {
-      .slider-container {
+      .slider-container,
+      .individual-container {
         padding: 20px 16px;
-        margin-bottom: 16px;
       }
     }
     
@@ -366,7 +468,7 @@
       grid-template-columns: 1fr 1fr;
       gap: 16px;
       width: 100%;
-      max-width: 560px;
+      max-width: 740px;
       margin-bottom: 24px;
     }
     
@@ -458,26 +560,6 @@
       color: var(--accent-dark);
     }
     
-    .access-portal-btn {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 600;
-      padding: 8px 16px;
-      border: 1px solid #E6E1D8;
-      border-radius: 8px;
-      display: inline-block;
-      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-      background-color: #FFFFFF;
-      font-family: var(--font-display);
-    }
-    
-    .access-portal-btn:hover {
-      background-color: #F5EFEB;
-      border-color: #CFC7BC;
-      color: var(--text-dark);
-    }
-    
     @keyframes rotateBounce {
       0% { transform: rotate(-8deg) translateY(3px); }
       50% { transform: rotate(8deg) translateY(-3px); }
@@ -491,7 +573,7 @@
     <section class="counter">
       <h3>Donuts Delivered... via email</h3>
       <div class="number" id="donutCount">
-        <span class="donut">🍩</span> <span id="countValue">639</span>
+        <span class="donut">🍩</span> <span id="countValue">828</span>
       </div>
     </section>
 
@@ -500,41 +582,53 @@
       <h1>Dollar-Donuts</h1>
     </header>
 
-    <!-- 3. Subscription Slider Card -->
-    <div class="slider-container">
-      <div class="slider-header" id="slider-doz-text">4 Dozen</div>
-      <div class="slider-price">
-        <span id="slider-price-text">$36.00/week</span>
-        <span class="slider-badge" id="slider-badge">Most Popular!</span>
+    <!-- 3. Purchase Options: Subscription Slider & Individual Dozens -->
+    <section class="purchase-grid">
+      <div class="slider-container">
+        <span class="option-eyebrow">Weekly Subscription</span>
+        <div class="slider-header" id="slider-doz-text">4 Dozen</div>
+        <div class="slider-price">
+          <span id="slider-price-text">$45.00/week</span>
+          <span class="slider-badge" id="slider-badge">Most Popular!</span>
+        </div>
+
+        <!-- Cost-per-donut Badge/Savings indicator -->
+        <div id="slider-per-donut-container">
+          <span>Just </span><strong style="color: var(--accent-dark); font-size: 1.25rem;" id="slider-per-donut-text">$0.94</strong><span> per donut</span>
+          <span style="color: var(--muted); font-size: 0.9rem; font-weight: normal; text-decoration: line-through; margin-left: 5px;">$1.37 retail</span>
+        </div>
+        
+        <div class="slider-controls">
+          <button class="slider-btn" id="slider-minus">−</button>
+          <div class="segmented-bar">
+            <div class="segment"></div>
+            <div class="segment"></div>
+            <div class="segment"></div>
+            <div class="segment"></div>
+            <div class="segment"></div>
+            <div class="segment"></div>
+            <div class="segment"></div>
+            <div class="segment"></div>
+            <div class="segment"></div>
+            <div class="segment"></div>
+            <div class="segment"></div>
+            <div class="segment"></div>
+          </div>
+          <button class="slider-btn" id="slider-plus">+</button>
+        </div>
+        
+        <a href="#" target="_blank" rel="noopener" class="slider-checkout-btn" id="slider-checkout">Subscribe Now</a>
       </div>
 
-      <!-- Cost-per-donut Badge/Savings indicator -->
-      <div id="slider-per-donut-container">
-        <span>Just </span><strong style="color: var(--accent-dark); font-size: 1.25rem;" id="slider-per-donut-text">$0.75</strong><span> per donut</span>
-        <span style="color: var(--muted); font-size: 0.9rem; font-weight: normal; text-decoration: line-through; margin-left: 5px;">$1.28 retail</span>
-      </div>
-      
-      <div class="slider-controls">
-        <button class="slider-btn" id="slider-minus">−</button>
-        <div class="segmented-bar">
-          <div class="segment"></div>
-          <div class="segment"></div>
-          <div class="segment"></div>
-          <div class="segment"></div>
-          <div class="segment"></div>
-          <div class="segment"></div>
-          <div class="segment"></div>
-          <div class="segment"></div>
-          <div class="segment"></div>
-          <div class="segment"></div>
-          <div class="segment"></div>
-          <div class="segment"></div>
+      <div class="individual-container">
+        <div class="individual-body">
+          <span class="option-eyebrow">One-Time Order</span>
+          <h2 class="individual-header">Individual Dozens</h2>
+          <p class="individual-desc">Just need donuts for a single event or want to try it out? Order individual dozens with no weekly subscription.</p>
         </div>
-        <button class="slider-btn" id="slider-plus">+</button>
+        <a href="https://square.link/u/vNzje6TR" target="_blank" rel="noopener" class="individual-checkout-btn">Buy Individual Dozens</a>
       </div>
-      
-      <a href="#" target="_blank" rel="noopener" class="slider-checkout-btn" id="slider-checkout">Subscribe Now</a>
-    </div>
+    </section>
 
     <!-- 5. Subscription How It Works (Formatted as structured interactive steps) -->
     <div class="card" style="text-align: left;">
@@ -561,7 +655,7 @@
     <section class="facts">
       <div class="card" style="text-align: center;">
         <strong>Unbeatable Value</strong>
-        <p style="color: var(--muted); font-size: 0.95rem;">Our subscriptions cost as low as <strong>$7.50 per dozen</strong>. Significantly cheaper than Krispy Kreme's regular price of <strong style="text-decoration: line-through;">$15.39</strong></p>
+        <p style="color: var(--muted); font-size: 0.95rem;">Our subscriptions cost as low as <strong>$10.83 per dozen</strong>. Significantly cheaper than Krispy Kreme's regular price of <strong style="text-decoration: line-through;">$16.49</strong></p>
       </div>
 
       <div class="card community-card text-center">
@@ -579,30 +673,27 @@
       <p>Follow our <a href="https://www.instagram.com/dollar.donuts/">Instagram</a></p>
       <p><span class="highlight">Made by students with ❤️</span></p>
       <p>Unavailable in CT and PR</p>
-      <div style="margin-top: 5px;">
-        <a href="https://dollar-donuts-sales-portal-163881030522.us-west2.run.app/" target="_blank" rel="noopener" class="access-portal-btn">Access Portal</a>
-      </div>
     </footer>
   </div>
 
   <script>
-    const INITIAL_DONUTS_SOLD = 639; 
+    const INITIAL_DONUTS_SOLD = 828; 
     document.getElementById('countValue').textContent = INITIAL_DONUTS_SOLD.toLocaleString();
 
     // Slider Logic
     const options = [
       { dozens: 1, price: "$12.00", perDonut: "$1.00", link: "https://square.link/u/YI3HyGcB" },
-      { dozens: 2, price: "$20.00", perDonut: "$0.83", link: "https://square.link/u/qz9c7EX4" },
-      { dozens: 3, price: "$28.00", perDonut: "$0.78", link: "https://square.link/u/LyxfVzwJ" },
-      { dozens: 4, price: "$36.00", perDonut: "$0.75", link: "https://square.link/u/VOwaSMDB" },
-      { dozens: 5, price: "$44.00", perDonut: "$0.73", link: "https://square.link/u/P7aKDQVQ" },
-      { dozens: 6, price: "$52.00", perDonut: "$0.72", link: "https://square.link/u/DocXwg9x" },
-      { dozens: 7, price: "$60.00", perDonut: "$0.715", link: "https://square.link/u/bA8HGLDG" },
-      { dozens: 8, price: "$68.00", perDonut: "$0.71", link: "https://square.link/u/yJAL7S4G" },
-      { dozens: 9, price: "$76.00", perDonut: "$0.705", link: "https://square.link/u/qugX8hug" },
-      { dozens: 10, price: "$84.00", perDonut: "$0.70", link: "https://square.link/u/z8RMd59G" },
-      { dozens: 11, price: "$92.00", perDonut: "$0.695", link: "https://square.link/u/Yr3XFTjD" },
-      { dozens: 12, price: "$100.00", perDonut: "$0.69", link: "https://square.link/u/awfzyii7" }
+      { dozens: 2, price: "$23.00", perDonut: "$0.96", link: "https://square.link/u/qz9c7EX4" },
+      { dozens: 3, price: "$34.00", perDonut: "$0.94", link: "https://square.link/u/LyxfVzwJ" },
+      { dozens: 4, price: "$45.00", perDonut: "$0.94", link: "https://square.link/u/VOwaSMDB" },
+      { dozens: 5, price: "$56.00", perDonut: "$0.93", link: "https://square.link/u/P7aKDQVQ" },
+      { dozens: 6, price: "$67.00", perDonut: "$0.93", link: "https://square.link/u/DocXwg9x" },
+      { dozens: 7, price: "$78.00", perDonut: "$0.93", link: "https://square.link/u/bA8HGLDG" },
+      { dozens: 8, price: "$89.00", perDonut: "$0.93", link: "https://square.link/u/yJAL7S4G" },
+      { dozens: 9, price: "$100.00", perDonut: "$0.93", link: "https://square.link/u/qugX8hug" },
+      { dozens: 10, price: "$111.00", perDonut: "$0.93", link: "https://square.link/u/z8RMd59G" },
+      { dozens: 11, price: "$122.00", perDonut: "$0.92", link: "https://square.link/u/Yr3XFTjD" },
+      { dozens: 12, price: "$130.00", perDonut: "$0.90", link: "https://square.link/u/awfzyii7" }
     ];
 
     let currentSelectionIndex = 3; // Default 4 Dozen
